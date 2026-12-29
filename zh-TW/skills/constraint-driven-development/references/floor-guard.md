@@ -188,7 +188,7 @@ console.error('\nEach is a move that lowers the bar. Fix the code, or route it t
 process.exit(1);
 ```
 
-程式碼重點說明：
+譯註，程式碼重點說明：
 
 1. 先切換到工作樹的最上層，並找出 merge base；任何 git 失敗都以結束碼 `2` 收場，絕不當成乾淨。
 2. 合併「已追蹤檔案的 diff」與「未追蹤檔案的 diff」，逐行走訪並記錄每個新增、移除行的檔案與行號。
