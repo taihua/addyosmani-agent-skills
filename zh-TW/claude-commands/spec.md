@@ -19,4 +19,4 @@ disable-model-invocation: true
 
 把 spec 存成專案根目錄的 SPEC.md，並在繼續之前與使用者確認。
 
-**Delta spec**（SPEC.md 已存在，而這次請求是對它描述內容的變更）：不要覆寫它，而是依該 skill 的「Spec 演進」一節，寫一份只涵蓋該變更的 delta spec（例如 SPEC-<change-slug>.md），並在繼續之前與使用者確認。
+**Delta spec**（SPEC.md 已存在，而這次請求是對它描述內容的變更）：不要覆寫它，而是依該 skill 的「Spec 的演進」一節，寫一份只涵蓋該變更的 delta spec（例如 SPEC-<change-slug>.md），並在繼續之前與使用者確認。

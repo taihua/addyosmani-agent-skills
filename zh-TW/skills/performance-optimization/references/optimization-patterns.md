@@ -5,6 +5,7 @@
 檢查清單、量測指令、TTFB 診斷與快取讀寫策略，位於 `../references/shared/performance-checklist.md`。
 
 <a id="n1-queries-backend"></a>
+
 ## N+1 查詢（後端）
 
 ```typescript
@@ -21,6 +22,7 @@ const tasks = await db.tasks.findMany({
 ```
 
 <a id="unbounded-data-fetching"></a>
+
 ## 無上限的資料擷取
 
 ```typescript
@@ -37,6 +39,7 @@ const tasks = await db.tasks.findMany({
 ```
 
 <a id="queries-that-ignore-their-index"></a>
+
 ## 忽略索引的查詢
 
 「加個索引」是猜測。查詢計畫才是量測：
@@ -73,6 +76,7 @@ CREATE INDEX idx_tasks_owner_created ON tasks (owner_id, created_at DESC);
 之後重新執行 `EXPLAIN ANALYZE`。沒有改變計畫的索引就要還原（步驟 4），而且它不是免費的：每次寫入仍要付出成本。
 
 <a id="connection-pool-exhaustion"></a>
+
 ## 連線池耗盡
 
 特徵很獨特：**每個** endpoint 同時變慢，慢的時間花在等待連線而不是執行，而且資料庫回報大多是閒置的 session。
@@ -91,6 +95,7 @@ const pool = new Pool({
 **更大不等於更快。** 比資料庫能並行執行的更大的連線池，只是把佇列從你的 app 移到資料庫，更難看見。當實例數量沒有上限時（serverless、自動擴展），解法是能多工連線的代理（pgbouncer、RDS Proxy），而不是更高的 `max`。
 
 <a id="missing-image-optimization-frontend"></a>
+
 ## 缺少圖片最佳化（前端）
 
 ```html
@@ -157,6 +162,7 @@ const pool = new Pool({
 ```
 
 <a id="unnecessary-re-renders-react"></a>
+
 ## 不必要的重新渲染（React）
 
 ```tsx
@@ -184,6 +190,7 @@ function TaskStats({ tasks }: Props) {
 ```
 
 <a id="large-bundle-size"></a>
+
 ## Bundle 過大
 
 ```typescript
@@ -207,6 +214,7 @@ function App() {
 ```
 
 <a id="missing-caching-backend"></a>
+
 ## 缺少快取（後端）
 
 快取那些產生成本高，而且讀取次數遠多於變更次數的東西。快取本來就快的查詢，會增加一次網路跳轉、一個資料過時的 bug，以及一項要維護的淘汰政策，卻換不到任何東西。

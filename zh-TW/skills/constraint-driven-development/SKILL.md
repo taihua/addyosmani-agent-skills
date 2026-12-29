@@ -169,7 +169,7 @@ Last reviewed: <YYYY-MM-DD> by @<owner>
 4. **覆蓋率不需要再跑一次測試。** 讀取測試套件已經寫出的 lcov，再與 `git diff` 取交集。為了一個數字把套件跑兩遍，是讓大家討厭這件事的最快方法。
 5. **Semgrep 的 registry 規則可以免費執行；再散布之前請確認授權。** 如果你的法務團隊在意，`opengrep` 是可直接替換的分支，規則格式與 JSON 輸出相同。
 
-`semgrep scan` 和 `axe` 在有發現時可能以 0 結束；把 [scripts/quality-gate.mjs](scripts/quality-gate.mjs) 複製到專案的 `scripts/` 目錄，以強制執行這些門檻。
+`semgrep scan` 和 `axe` 在有發現時可能以 0 結束；把 [scripts/quality-gate.mjs](../../../skills/constraint-driven-development/scripts/quality-gate.mjs) 複製到專案的 `scripts/` 目錄，以強制執行這些門檻。
 把掃描器放在 `&&` 之前，讓失敗的掃描會中止指令。
 
 把每一項都加進專案自己的腳本，這樣不靠 agent 也能重現：

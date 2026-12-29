@@ -12,6 +12,8 @@ Web 應用程式效能的快速參考檢查清單。請搭配 `performance-optim
 - [量測指令](#measurement-commands)
 - [常見反模式](#common-anti-patterns)
 
+<a id="core-web-vitals-targets"></a>
+
 ## Core Web Vitals 目標
 
 | 指標 | 良好 | 需要改善 | 不佳 |
@@ -20,6 +22,8 @@ Web 應用程式效能的快速參考檢查清單。請搭配 `performance-optim
 | INP（Interaction to Next Paint） | ≤ 200ms | ≤ 500ms | > 500ms |
 | CLS（Cumulative Layout Shift） | ≤ 0.1 | ≤ 0.25 | > 0.25 |
 
+<a id="ttfb-diagnosis"></a>
+
 ## TTFB 診斷
 
 當 TTFB 緩慢（> 800ms）時，在 DevTools Network 瀑布圖中檢查每個組成部分：
@@ -27,6 +31,8 @@ Web 應用程式效能的快速參考檢查清單。請搭配 `performance-optim
 - [ ] **DNS 解析**慢 → 為已知來源加上 `<link rel="dns-prefetch">` 或 `<link rel="preconnect">`
 - [ ] **TCP/TLS 交握**慢 → 啟用 HTTP/2、考慮邊緣部署、確認 keep-alive
 - [ ] **伺服器處理**慢 → 剖析後端、檢查緩慢的查詢、加上快取
+
+<a id="frontend-checklist"></a>
 
 ## 前端檢查清單
 
@@ -84,6 +90,8 @@ Web 應用程式效能的快速參考檢查清單。請搭配 `performance-optim
 - [ ] 螢幕外的區段使用 `content-visibility: auto` 搭配 `contain-intrinsic-size`，略過不可見區域的版面計算與繪製
 - [ ] 沒有 `unload` 事件處理函式，HTML 回應也沒有 `Cache-Control: no-store`，以保留 back/forward cache（bfcache）的資格
 
+<a id="backend-checklist"></a>
+
 ## 後端檢查清單
 
 ### 資料庫
@@ -129,6 +137,8 @@ Web 應用程式效能的快速參考檢查清單。請搭配 `performance-optim
 - [ ] 伺服器位置接近使用者（或使用邊緣部署）
 - [ ] 已設定水平擴展（如有需要）
 - [ ] 供負載平衡器使用的健康檢查 endpoint
+
+<a id="caching-strategies"></a>
 
 ## 快取策略
 
@@ -182,6 +192,8 @@ function loadOnce<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
 - [ ] 已監控命中率：沒人量測的快取只是假設，低命中率則是純粹的額外負擔
 - [ ] 沒有快取任何一旦過時就是正確性 bug 的東西（餘額、權限、結帳時的庫存）
 
+<a id="measurement-commands"></a>
+
 ## 量測指令
 
 ### INP 實地資料與 DevTools 工作流程
@@ -218,6 +230,8 @@ onINPWithAttribution(({ value, attribution }) => {
   console.log({ value, interactionTarget, inputDelay, processingDuration, presentationDelay });
 });
 ```
+
+<a id="common-anti-patterns"></a>
 
 ## 常見反模式
 

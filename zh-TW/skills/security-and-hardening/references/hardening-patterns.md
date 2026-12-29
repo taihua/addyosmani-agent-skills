@@ -8,6 +8,8 @@
 
 這些是防範模式，不是排名。2025 年的排序請見 `../references/shared/security-checklist.md#owasp-top-10-quick-reference` 的快速參考表。
 
+<a id="injection"></a>
+
 ### 注入（Injection）
 
 ```typescript
@@ -20,6 +22,8 @@ const user = await db.query('SELECT * FROM users WHERE id = $1', [userId]);
 // 好：使用參數化輸入的 ORM
 const user = await prisma.user.findUnique({ where: { id: userId } });
 ```
+
+<a id="broken-authentication"></a>
 
 ### 認證失效（Broken Authentication）
 
@@ -47,6 +51,8 @@ app.use(session({
 }));
 ```
 
+<a id="cross-site-scripting-xss"></a>
+
 ### 跨網站腳本攻擊（XSS）
 
 ```typescript
@@ -60,6 +66,8 @@ return <div>{userInput}</div>;
 import DOMPurify from 'dompurify';
 const clean = DOMPurify.sanitize(userInput);
 ```
+
+<a id="broken-access-control"></a>
 
 ### 存取控制失效（Broken Access Control）
 
@@ -102,6 +110,8 @@ app.patch('/api/tasks/:id', authenticate, async (req, res) => {
 });
 ```
 
+<a id="security-misconfiguration"></a>
+
 ### 安全設定錯誤（Security Misconfiguration）
 
 ```typescript
@@ -127,6 +137,8 @@ app.use(cors({
 }));
 ```
 
+<a id="sensitive-data-exposure"></a>
+
 ### 敏感資料外洩（Sensitive Data Exposure）
 
 ```typescript
@@ -140,6 +152,8 @@ function sanitizeUser(user: UserRecord): PublicUser {
 const API_KEY = process.env.STRIPE_API_KEY;
 if (!API_KEY) throw new Error('STRIPE_API_KEY not configured');
 ```
+
+<a id="server-side-request-forgery-ssrf"></a>
 
 ### 伺服器端請求偽造（SSRF）
 
@@ -179,6 +193,8 @@ await fetch(await prevalidateUrl(req.body.webhookUrl), { redirect: 'error' });
 
 ## 輸入驗證模式
 
+<a id="schema-validation-at-boundaries"></a>
+
 ### 在邊界進行 Schema 驗證
 
 ```typescript
@@ -209,6 +225,8 @@ app.post('/api/tasks', async (req, res) => {
 });
 ```
 
+<a id="file-upload-safety"></a>
+
 ### 檔案上傳安全
 
 ```typescript
@@ -227,6 +245,8 @@ function validateUpload(file: UploadedFile) {
 }
 ```
 
+<a id="destructive-operations-on-derived-paths"></a>
+
 ### 對推導出的路徑執行破壞性操作
 
 刪除、搬移或覆寫的安全程度，取決於指定目標的那個值。從核心、job payload 或同層服務讀到這個值，只證明它*從哪裡抵達*，不證明*誰寫了它*；另一個行程的命令列，和表單欄位一樣可由攻擊者控制。形狀檢查（「絕對路徑，至少一層目錄深」）證明的是格式良好，卻會被誤認為授權；清理程序就是這樣刪掉根目錄而不是葉目錄的。
@@ -234,6 +254,8 @@ function validateUpload(file: UploadedFile) {
 在破壞性呼叫之前，三項都必須成立：解析後的目標位於 **allowlist 中的根目錄**之下（解析符號連結後再比較，絕不用原始字串比較）；它至少在該根目錄**下一層**，所以根目錄本身永遠不會是目標；而且它帶有**屬於你的證據**，並且要在操作*之前*、也在任何會移除該證據的拆除動作之前讀取，否則「不存在」與「不是我的」就無法區分。拒絕時，記錄被拒的目標並停止：退回到更廣的預設路徑的清理，正是這項防護要避免的失敗。實作範例請見 `../references/shared/security-checklist.md#destructive-path-operations`。
 
 有兩個限制，因為這項檢查讀起來比實際更強。目錄樹內的標記是自我證明：任何能寫入該處的東西也能寫入標記，所以預期的擁有者必須來自已認證的狀態，而且標記需要完整性保護（限制性的擁有權，或 MAC），才能算是授權。此外，只要不可信的行程能替換上層目錄，先解析路徑、再對*名稱*操作就是檢查與使用之間的 race：在共用 volume 上，要以描述元持有目標，並使用不跟隨連結、限定在根目錄之下的操作，或確保目錄階層在期間內不會改變。
+
+<a id="dependency-audit-triage"></a>
 
 ## 依賴稽核分流
 
@@ -261,6 +283,8 @@ function validateUpload(file: UploadedFile) {
 - 以你的部署情境來說，這個漏洞可被利用嗎（例如純客戶端 app 中的伺服器端漏洞）？
 
 延後修正時，記錄原因並設定審查日期。
+
+<a id="rate-limiting"></a>
 
 ## 速率限制
 
@@ -304,6 +328,8 @@ app.set('trust proxy', 1); // 前方有一個負載平衡器；請配合你的�
 
 不要設為 `true`：那會讀取 `X-Forwarded-For` 最左邊的項目，而那是客戶端寫的，所以每個請求都能宣稱自己是新的 IP 而跳過限制。客戶端直接連線時，就不要設定。session cookie 的 `secure: true` 也需要相同的設定，否則 Express 看到的是代理的純 HTTP 跳轉，永遠不會送出 cookie。
 
+<a id="secrets-management"></a>
+
 ## 機密管理
 
 ```
@@ -330,6 +356,8 @@ git diff --cached -i -G'password|secret|api_key|token' --name-only
 
 **如果機密曾經被提交，就輪替它。** 刪除那一行或改寫歷史並不夠；要假設它一到達遠端就已經外洩。先撤銷並重新核發金鑰，再從歷史中清除。
 
+<a id="data-classification"></a>
+
 ## 資料分類
 
 新增欄位時就把個人資料分類，這樣之後的匯出與刪除請求才找得到它：
@@ -339,6 +367,8 @@ git diff --cached -i -G'password|secret|api_key|token' --name-only
 | **非個人** | 彙總、匿名化的計數 | 一般處理 |
 | **個人（PII）** | 姓名、email、IP、裝置／使用者 ID | 最小化、存取控制、納入匯出／刪除 |
 | **敏感** | 健康、財務、位置、生物特徵、政府身分證件、任何與未成年人有關的資料 | 需要額外的蒐集依據、更嚴格的存取，通常需要加密 + 稽核日誌 |
+
+<a id="llm-output-handling"></a>
 
 ## LLM 輸出處理
 

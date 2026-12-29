@@ -18,6 +18,8 @@ Web 應用程式安全的快速參考。請搭配 `security-and-hardening` skill
 - [OWASP Top 10 快速參考](#owasp-top-10-quick-reference)
 - [LLM 版 OWASP Top 10 快速參考](#owasp-top-10-for-llms-quick-reference)
 
+<a id="threat-modeling-start-here"></a>
+
 ## 威脅建模（從這裡開始）
 
 動用控制措施之前，花五分鐘像攻擊者一樣思考：
@@ -27,11 +29,15 @@ Web 應用程式安全的快速參考。請搭配 `security-and-hardening` skill
 - [ ] 已對每個邊界執行 STRIDE（冒充、竄改、否認、資訊揭露、DoS、權限提升）
 - [ ] 已在使用案例旁寫下濫用案例（「我會怎麼濫用它？」）
 
+<a id="pre-commit-checks"></a>
+
 ## Commit 前檢查
 
 - [ ] 程式碼中沒有機密（`git diff --cached -i -G'password|secret|api_key|token' --name-only`：只列出暫存 diff 相符的檔名，絕不列出值本身；只要有輸出，就在提交前檢視那些檔案）
 - [ ] `.gitignore` 涵蓋：`.env`、`.env.local`、`*.pem`、`*.key`
 - [ ] `.env.example` 使用占位值（不是真實機密）
+
+<a id="authentication"></a>
 
 ## 認證
 
@@ -43,6 +49,8 @@ Web 應用程式安全的快速參考。請搭配 `security-and-hardening` skill
 - [ ] 多次失敗後鎖定帳號（選用，並附通知）
 - [ ] 敏感操作支援 MFA（選用但建議）
 
+<a id="authorization"></a>
+
 ## 授權
 
 - [ ] 每個受保護的 endpoint 都檢查認證
@@ -50,6 +58,8 @@ Web 應用程式安全的快速參考。請搭配 `security-and-hardening` skill
 - [ ] 管理 endpoint 需要驗證管理員角色
 - [ ] API 金鑰限縮為最低必要權限
 - [ ] 已驗證 JWT token（簽章、到期、簽發者）
+
+<a id="input-validation"></a>
 
 ## 輸入驗證
 
@@ -65,7 +75,6 @@ Web 應用程式安全的快速參考。請搭配 `security-and-hardening` skill
 - [ ] 伺服器端 URL 擷取使用 allowlist；阻擋私有／保留 IP（防止 SSRF）
 - [ ] 破壞性路徑操作（刪除／搬移／覆寫）：已解析符號連結、使用 allowlist 根目錄、最小深度、呼叫之前讀取擁有權證據
 
-<a id="destructive-path-operations"></a>
 ### 破壞性路徑操作
 
 對由資料指定的目標進行圍堵。先解析、再決定，並把結果當成候選，而不是授權：
@@ -102,6 +111,8 @@ async function resolveDeletable(candidate: string, expectedOwner: string) {
 - **標記是自我證明。** 任何能寫入根目錄內的東西都能寫入 `.owner`。`expectedOwner` 必須來自已認證的狀態，而且標記需要完整性保護（限制性的擁有權，或 MAC），才算是授權，而不只是針對推導錯誤之目標的一致性檢查。
 - **回傳路徑會留下檢查與使用之間的 race。** 如果不可信的行程能在檢查與呼叫之間替換上層目錄，就要以不跟隨連結、限定在根目錄之下的語意對描述元操作，或保證目錄階層在期間內不可變。
 
+<a id="security-headers"></a>
+
 ## 安全標頭
 
 ```
@@ -113,6 +124,8 @@ X-XSS-Protection: 0  （停用，依靠 CSP）
 Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=()
 ```
+
+<a id="cors-configuration"></a>
 
 ## CORS 設定
 
@@ -129,6 +142,8 @@ cors({
 cors({ origin: '*' })  // 允許任何來源
 ```
 
+<a id="data-protection"></a>
+
 ## 資料保護
 
 - [ ] API 回應排除敏感欄位（`passwordHash`、`resetToken` 等）
@@ -139,6 +154,8 @@ cors({ origin: '*' })  // 允許任何來源
 - [ ] 個人資料已分類、依寫明的目的蒐集並最小化
 - [ ] 個人資料有保留上限與可運作的刪除路徑（包括備份、快取、索引）
 - [ ] 在必要之處支援匯出／刪除（當事人）請求；第三方分享有同意與資料處理協議
+
+<a id="dependency-security"></a>
 
 ## 依賴安全
 
@@ -187,6 +204,8 @@ cors({ origin: '*' })  // 允許任何來源
 - [ ] 依賴的生命週期腳本在首次執行前就被阻擋，且只透過所固定管理器的原生政策核准
 - [ ] 新依賴已審查擁有權、維護狀況、發布時間、來源證明、遞移依賴圖與 typosquatting
 
+<a id="ai--llm-security"></a>
+
 ## AI／LLM 安全
 
 對任何呼叫 LLM 的功能（聊天機器人、摘要工具、agent、RAG）：
@@ -196,6 +215,8 @@ cors({ origin: '*' })  // 允許任何來源
 - [ ] 機密、跨租戶資料與完整系統提示不進入情境視窗
 - [ ] 限縮工具／agent 權限；破壞性或不可逆的動作需要確認
 - [ ] 已設定 token、速率與遞迴／迴圈限制（限制消耗）
+
+<a id="error-handling"></a>
 
 ## 錯誤處理
 
@@ -213,6 +234,8 @@ res.status(500).json({
 });
 ```
 
+<a id="owasp-top-10-quick-reference"></a>
+
 ## OWASP Top 10 快速參考
 
 編號依循 [OWASP Top 10:2025](https://owasp.org/Top10/2025/)。引用類別時附上年份（`A06:2025`），因為 2021 年版對其中幾個相同類別使用了不同編號。
@@ -229,6 +252,8 @@ res.status(500).json({
 | A08 | 軟體或資料完整性失效 | 驗證更新、簽署產物、不對不可信資料做反序列化 |
 | A09 | 安全日誌與告警失效 | 記錄安全事件、對其告警、不記錄機密 |
 | A10 | 例外狀況處理不當 | 失敗即關閉、處理每條錯誤路徑、籠統的錯誤 body |
+
+<a id="owasp-top-10-for-llms-quick-reference"></a>
 
 ## LLM 版 OWASP Top 10 快速參考
 

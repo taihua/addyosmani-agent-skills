@@ -13,6 +13,8 @@ JavaScript/TypeScript 測試模式的快速參考（Jest、React Testing Library
 - [端到端測試（Playwright）](#e2e-testing-playwright)
 - [測試反模式](#test-anti-patterns)
 
+<a id="test-structure-arrange-act-assert"></a>
+
 ## 測試結構（Arrange-Act-Assert）
 
 ```typescript
@@ -30,6 +32,8 @@ it('describes expected behavior', () => {
 });
 ```
 
+<a id="test-naming-conventions"></a>
+
 ## 測試命名慣例
 
 ```typescript
@@ -41,6 +45,8 @@ describe('TaskService.createTask', () => {
   it('generates a unique ID for each task', () => {});
 });
 ```
+
+<a id="common-assertions"></a>
 
 ## 常見斷言
 
@@ -80,6 +86,8 @@ expect(() => fn()).toThrow('specific message');
 await expect(asyncFn()).resolves.toBe(value);
 await expect(asyncFn()).rejects.toThrow(Error);
 ```
+
+<a id="mocking-patterns"></a>
 
 ## Mock 模式
 
@@ -122,6 +130,8 @@ jest.mock('./utils', () => ({
 └── 時間／日期（需要時）       └── 純函式
 ```
 
+<a id="reactcomponent-testing"></a>
+
 ## React／元件測試
 
 ```tsx
@@ -153,6 +163,8 @@ describe('TaskForm', () => {
   });
 });
 ```
+
+<a id="api--integration-testing"></a>
 
 ## API／整合測試
 
@@ -194,6 +206,8 @@ describe('POST /api/tasks', () => {
 });
 ```
 
+<a id="e2e-testing-playwright"></a>
+
 ## 端到端測試（Playwright）
 
 ```typescript
@@ -221,6 +235,8 @@ test('user can create and complete a task', async ({ page }) => {
   await expect(task).toHaveCSS('text-decoration-line', 'line-through');
 });
 ```
+
+<a id="test-anti-patterns"></a>
 
 ## 測試反模式
 

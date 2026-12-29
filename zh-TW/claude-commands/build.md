@@ -29,7 +29,7 @@ disable-model-invocation: true
 
 一旦有了 spec，而你想把規劃 + 建立合併成一次執行，就使用它。它移除任務之間的手動推進，**不是**移除驗證。每個任務仍需要通過的測試與自己的 commit。
 
-1. **要求 spec。** 只在已知路徑尋找 spec：repo 根目錄的 `SPEC.md`、根目錄層級的 `SPEC-<change>.md` delta spec（依 spec-driven-development skill 的「Spec 演進」一節；如果存在，且這次執行正在建造該後續變更，它的優先順序高於 `SPEC.md`；如果有好幾個，使用 `Status:` 行不是 `implemented` 的那個；如果仍剩下超過一個，就詢問要建造哪個變更）、`docs/SPEC.md`，或 `spec/` 底下的檔案。README 或任意文件**不**算。如果都不存在，就停止並告訴使用者先執行 `/spec`，不要捏造需求。
+1. **要求 spec。** 只在已知路徑尋找 spec：repo 根目錄的 `SPEC.md`、根目錄層級的 `SPEC-<change>.md` delta spec（依 spec-driven-development skill 的「Spec 的演進」一節；如果存在，且這次執行正在建造該後續變更，它的優先順序高於 `SPEC.md`；如果有好幾個，使用 `Status:` 行不是 `implemented` 的那個；如果仍剩下超過一個，就詢問要建造哪個變更）、`docs/SPEC.md`，或 `spec/` 底下的檔案。README 或任意文件**不**算。如果都不存在，就停止並告訴使用者先執行 `/spec`，不要捏造需求。
 2. **建立乾淨的基準。** 執行 `git status --porcelain`。如果在預期的規劃產物（`SPEC.md`、根目錄層級的 `SPEC-*.md`、`docs/SPEC.md`、`spec/*`、`tasks/plan.md`、`tasks/todo.md`）之外有未提交的變更，就停下來請使用者提交、stash，或確認如何處理。自主的逐任務 commit 不得吸收不相關的本機工作，否則就會破壞乾淨 rollback 的保證。
 3. **需要時規劃。** 如果沒有 `tasks/plan.md`，就呼叫 agent-skills:planning-and-task-breakdown 產生一份，並在計畫頂端以 `Source spec: <path>` 一行記錄它是從哪個 spec 產生的（例如 `Source spec: SPEC-ocr.md`）。如果 `tasks/plan.md` 已存在，只有當它的 `Source spec:` 行與步驟 1 選定的 spec 相符時才重複使用。不相符時（包括沒有 `Source spec:` 行的舊計畫），停下來詢問使用者要封存還是取代它；絕不默默執行從不同 spec 產生的計畫。
 4. **單一檢查點。** 呈現完整計畫，並等待明確的肯定（例如「approve」、「go」、「yes」）。把含糊的回應（「看起來合理」、「大概吧」）視為**未**核准。這是唯一的人類關卡，核准之後就自主執行。如果是你產生了 `tasks/plan.md`，現在就把它作為單一的準備 commit 提交，以免混入第一個任務的 commit。

@@ -40,7 +40,7 @@ npx --yes @axe-core/cli@4.13.0 http://localhost:3000 --dir ./a11y-reports --save
 npx --yes pa11y@9.1.1 http://localhost:3000
 ```
 
-如需合併報告，相對於這個 skill 的目錄解析 [scripts/audit-a11y.sh](scripts/audit-a11y.sh)，然後執行 `bash "<absolute-skill-directory>/scripts/audit-a11y.sh" url <url> --json`。把 `<absolute-skill-directory>` 換成包含這份已載入 `SKILL.md` 的目錄絕對路徑；以 plugin 或單一 skill 方式安裝時，它可能位於受稽核專案之外。它會執行兩個固定版本的工具、記錄它們的狀態與版本，而且只要任一工具沒有產生有效報告，就會失敗，而不是回報乾淨的結果。
+如需合併報告，相對於這個 skill 的目錄解析 [scripts/audit-a11y.sh](../../../skills/accessibility-engineering/scripts/audit-a11y.sh)，然後執行 `bash "<absolute-skill-directory>/scripts/audit-a11y.sh" url <url> --json`。把 `<absolute-skill-directory>` 換成包含這份已載入 `SKILL.md` 的目錄絕對路徑；以 plugin 或單一 skill 方式安裝時，它可能位於受稽核專案之外。它會執行兩個固定版本的工具、記錄它們的狀態與版本，而且只要任一工具沒有產生有效報告，就會失敗，而不是回報乾淨的結果。
 
 依嚴重程度分組檢視違規：
 - **Critical（重大）**：完全阻擋螢幕閱讀器存取（資訊性圖片缺少替代文字、空按鈕）

@@ -10,6 +10,8 @@ WCAG 2.2 AA 合規的快速參考。建立介面時使用 `frontend-ui-engineeri
 - [快速參考：ARIA Live Region](#quick-reference-aria-live-regions)
 - [常見反模式](#common-anti-patterns)
 
+<a id="essential-checks"></a>
+
 ## 必要檢查
 
 ### 鍵盤導覽
@@ -51,6 +53,8 @@ WCAG 2.2 AA 合規的快速參考。建立介面時使用 `frontend-ui-engineeri
 - [ ] 連結與周圍文字有所區別（不只靠顏色）
 - [ ] 觸控目標符合 24x24 CSS px（SC 2.5.8，AA），包含其間距與例外規則；44x44 CSS px 是加強的 AAA 目標（SC 2.5.5）
 - [ ] 有意義的空狀態（不是空白畫面）
+
+<a id="common-html-patterns"></a>
 
 ## 常見 HTML 模式
 
@@ -120,6 +124,8 @@ WCAG 2.2 AA 合規的快速參考。建立介面時使用 `frontend-ui-engineeri
 </ul>
 ```
 
+<a id="testing-tools"></a>
+
 ## 測試工具
 
 ```bash
@@ -137,6 +143,8 @@ npx --yes pa11y@9.1.1 http://localhost:3000
 # Linux: Orca
 ```
 
+<a id="quick-reference-aria-live-regions"></a>
+
 ## 快速參考：ARIA Live Region
 
 | 值 | 行為 | 用於 |
@@ -145,6 +153,8 @@ npx --yes pa11y@9.1.1 http://localhost:3000
 | `aria-live="assertive"` | 立即朗讀 | 錯誤、有時效性的警示 |
 | `role="status"` | 與 `polite` 相同 | 狀態訊息 |
 | `role="alert"` | 與 `assertive` 相同 | 錯誤訊息 |
+
+<a id="common-anti-patterns"></a>
 
 ## 常見反模式
 
